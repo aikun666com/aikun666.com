@@ -1,6 +1,6 @@
 # ai鲲算力
 
-下载 [Skill 安装包 install.zip](https://raw.githubusercontent.com/y54pwbkfzg-tech/aikun666.com/main/skill/install.zip)。技能标识为 `aikun666`。如需校验，从同一版本获取 [SHA-256](skill/install.zip.sha256)。
+下载 [Skill 安装包 install.zip](https://raw.githubusercontent.com/aikun666com/aikun666.com/main/skill/install.zip)。技能标识为 `aikun666`。如需校验，从同一版本获取 [SHA-256](skill/install.zip.sha256)。
 
 本包用于个人电脑上的 WorkBuddy 配置，或在支持本地脚本的其他 Agent 中独立调用。它不是 Codex 桌面安装器，不会把宿主的模型菜单切换为本站的目录。
 
