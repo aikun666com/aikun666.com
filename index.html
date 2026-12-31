@@ -29,6 +29,16 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.1;margin:2px 0 8px}
  .step.launch{padding:14px;grid-template-columns:minmax(0,1fr);gap:0}.launch>.step-no{display:none}.launch h2{font-size:18px}
  .launch-actions{margin-top:9px}.launch-actions>.btn{flex:1;min-height:46px}#desktop-actions>.btn{min-width:130px}
  .key-links{gap:3px 11px;font-size:12px}.guide{padding:0 13px}.faq{margin-top:20px}}
+
+/* Official account entrance: directly below heading/subheading, before device switch. */
+.hero-official-wrap{margin:12px 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hero-official-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(37,99,235,.28);transition:transform .15s ease,box-shadow .15s ease;gap:6px;line-height:1.45}
+.hero-official-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(37,99,235,.36)}
+.hero .hero-official-help{margin:0;font-size:11.5px;line-height:1.45;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 7px}
+.hero-official-help strong{color:var(--green);font-weight:700}
+@media(max-width:720px){.hero-official-wrap{margin:7px 0 0;gap:3px}}
+@media(max-width:640px){.hero-official-btn{width:100%;max-width:320px;padding:8px 16px}}
+@media(prefers-reduced-motion:reduce){.hero-official-btn{transition:none}.hero-official-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -41,7 +51,10 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.1;margin:2px 0 8px}
 </defs></svg>
 <header class="mast"><div class="shell"><a class="brand" href="#start" aria-label="ai鲲算力安装向导首页"><span class="mark" aria-hidden="true"><svg width="30" height="24" viewBox="0 0 40 30" fill="none"><path d="M3 17c4-6 11-10 21-8l7 2 6-4-2 8 2 5-7-3c-11 9-22 6-27 0Z" fill="currentColor"/><path d="M10 16h2" stroke="#172b29" stroke-width="2.6" stroke-linecap="round"/></svg></span>ai鲲算力</a><small>MODEL ACCESS GUIDE &nbsp;/&nbsp; 01</small></div></header>
 <div class="shell">
-<section class="hero" id="start" aria-labelledby="title"><div><h1 id="title"><span class="sr">ai鲲算力 · </span>WorkBuddy<span>模型接入向导</span></h1><p>本机配置不发送付费模型请求；可选测试和实际使用可能产生用量。仅面向 WorkBuddy。</p></div>
+<section class="hero" id="start" aria-labelledby="title"><div><h1 id="title"><span class="sr">ai鲲算力 · </span>WorkBuddy<span>模型接入向导</span></h1><p>本机配置不发送付费模型请求；可选测试和实际使用可能产生用量。仅面向 WorkBuddy。</p><div class="hero-official-wrap" id="official-portal" aria-label="ai鲲算力官网入口">
+<a id="official-site" class="hero-official-btn" href="https://aikun666.com" target="_blank" rel="noopener noreferrer" aria-describedby="portal-help">进入 ai鲲算力官网 <span aria-hidden="true">→</span></a>
+<p class="hero-official-help" id="portal-help"><strong>aikun666.com</strong><span>注册 / 登录 · 创建 Key · 充值</span></p>
+</div></div>
 <figure class="diagram" aria-hidden="true"><svg viewBox="0 0 320 162"><rect x="1" y="1" width="318" height="160" rx="17" fill="#eaf0e4" stroke="#d0ddcd"/><text x="18" y="24" class="minor">CONNECTION MAP / 01</text><path d="M71 81h54m58 0h60" fill="none" stroke="#658b72" stroke-width="2" stroke-dasharray="4 4"/><circle cx="49" cy="81" r="22" fill="#fff" stroke="#bfcebb"/><path d="m39 84 6-7a5 5 0 1 1 2 4l-5 6-4-1Z" fill="none" stroke="#265942" stroke-width="2"/><rect x="128" y="57" width="54" height="47" rx="12" fill="#1a503e"/><rect x="140" y="69" width="30" height="19" rx="3" fill="none" stroke="#d9edbc" stroke-width="2"/><path d="M155 88v6m-8 0h16" stroke="#d9edbc" stroke-width="2"/><rect x="241" y="61" width="40" height="40" rx="11" fill="#fff" stroke="#bfcebb"/><rect x="255" y="69" width="13" height="24" rx="3" fill="none" stroke="#265942" stroke-width="2"/><text x="49" y="124" text-anchor="middle">个人 Key</text><text x="155" y="124" text-anchor="middle">电脑配置</text><text x="261" y="124" text-anchor="middle">手机连用</text></svg></figure></section>
 <main id="entry">
 <div class="switchline"><div class="switch" role="tablist" aria-label="选择查看设备"><button type="button" role="tab" id="desktop-tab" aria-selected="true" aria-controls="desktop"><svg class="icon" aria-hidden="true"><use href="#pc"/></svg>电脑端安装</button><button type="button" role="tab" id="mobile-tab" aria-selected="false" aria-controls="mobile"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>手机端查看</button></div><span class="folio">01 / 开始配置</span></div>
