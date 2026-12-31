@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "latest_version": "1.2.0",
+  "min_supported_version": "1.2.0",
+  "updated_at": "2026-12-31T15:41:24Z",
+  "endpoints": [
+    "https://api.vv666.ai/v1",
+    "https://api.lk666.ai/v1"
+  ],
+  "recommended_models": [
+    "gpt-6.3-astra",
+    "claude-sonnet-5-6",
+    "gemini-3.5-flash"
+  ],
+  "model_capabilities": {
+    "gpt-6.1-sol": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6.2-sol": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6.3-astra": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6.1-terra": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6-luna": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.6-terra": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.6-luna": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6-sol": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.4-mini": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-4o": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6.2-astra": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.6-sol": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-6-astra": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.4": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.4-nano": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gpt-5.2": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-sonnet-5-6": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-opus-5-6": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-haiku-5-5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-opus-5-5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-sonnet-5-5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-opus-4-8": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-opus-5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-fable-5-2": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-sonnet-5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-opus-4-6": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-fable-5": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-haiku-4-5-20251001": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-opus-4-7": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "claude-fable-5-1": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.8-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.1-flash-lite-preview": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.7-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.5-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.1-pro-preview": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-4-neon": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-4-hydrogen": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-4-carbon": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.5-flash-lite": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3-flash-preview": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3.6-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-3-pro-preview": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": true,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "grok-4.7": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "grok-4.6": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "deepseek-v4.1-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "deepseek-v4-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "deepseek-v4-flash-vision-exp": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "deepseek-v4-pro-0813": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "deepseek-v4-pro": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": true,
+      "source": "local_exact_expected_not_tested"
+    },
+    "deepseek-v4-flash-0731": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "kimi-k3": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "kimi-k3.1-pro": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "kimi-k2.6": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.8-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.5-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen4-max": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.7-plus": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.8-max": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.6-plus": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.6-flash": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.5-plus": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "qwen3.7-max": {
+      "kind": "chat",
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    }
+  },
+  "links": {
+    "install": "https://aikun666com.github.io/skill/install.zip",
+    "website": "https://aikun666.com"
+  }
+}
