@@ -1,35 +1,43 @@
-# ai鲲算力 · WorkBuddy 模型接入 1.1.7
+# ai鲲算力 · WorkBuddy 模型接入 1.2.0
 
-[安装引导首页](https://aikun666com.github.io/) · [下载 Skill 安装包 install.zip](https://aikun666com.github.io/skill/install.zip) · [SHA-256 校验](skill/install.zip.sha256)
+[安装引导首页](https://aikun666com.github.io/) · [下载 install.zip](https://aikun666com.github.io/skill/install.zip) · [安装包 SHA-256](skill/install.zip.sha256) · [公开配置说明 manifest](skill/manifest.json)
 
-1.1.7 易用性完善版，正式发布。技能标识 `aikun666`，用于个人电脑已安装的 WorkBuddy 连接个人 ai鲲算力账户。不是 WorkBuddy 或 Codex 安装器，不改宿主默认模型。
+1.2.0 **WorkBuddy 零后台正式版**：供已安装 WorkBuddy 的 Windows 电脑配置本人授权的 ai鲲算力模型。零后台指不新增远端服务；本机配置页使用有生命周期限制的回环服务。不是 WorkBuddy/Codex 安装器，不修改默认模型或其他客户端。
 
-- 安装包：141,643 字节，15 个文件。
-- SHA-256：`50400f43882dc6140863ea5df0e890f1ef378bb3447fa0deb7a5bd2759ab4af3`。
-- 安装包在隔离环境解压后复测 278 项通过，1 项 Linux Chromium GUI 测试因没有可用浏览器而跳过。真实 Windows + Edge + WorkBuddy 5.14.x、用户付费模型、手机连接电脑联调仍待核验；不承诺本技能在所有客户端、系统环境或账号权限下一次生效。
+- 安装包 166,132 字节，共 16 个文件。
+- SHA-256：`a634c5ae5d13b81d783a9c5c4a6951a8e7f4da8b1dbbcec30b03365674ccda30`。
+- 公开 manifest 13,046 字节，SHA-256：`74ed6813a65c45b0fd070aa68a4791b9761c50f3ce917f3459f43e3d44315386`；与包内默认说明逐字节一致。
+- 最终安装包隔离解压复测 373 项通过、0 项失败、1 项 Chromium GUI 因引擎缺失跳过。真实 Windows + Edge + WorkBuddy 5.14.x、真实付费模型/工具调用和手机连接电脑联调仍待人工验收。本机配置回读不等于客户端实际显示、模型或工具能力已经测试通过。
 
 ## 新手安装
 
-1. 在目标 Windows 电脑下载 ZIP；打开 WorkBuddy 「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，导入后启用。只发截图或解压 ZIP 不代表已经启动。
-2. 对有本机执行许可的 WorkBuddy 说：“用 aikun666 打开本机模型选择页，只读取目录和余额，测试前等我确认。”需可正常运行的 Python 3.9+，请优先使用 WorkBuddy 自身环境检测和安装入口（如有）或 Python 官方下载；不绕过系统执行策略。若页面未打开，用本机授予权限的真实 Python 运行 `py -3 -B scripts/setup.py auth`（或已核验的其他解释器）；macOS/Linux 用 `python3 -B scripts/setup.py auth`，本技能主体为 WorkBuddy 电脑端。本机页面优先尝试 Edge，区分服务健康与页面确实打开，不假报弹窗完成。
-3. 在本机页面选择「使用教程」，新用户按实际邮箱登录截图注册；自行核对到账福利、余额与实际 API 权限，创建个人 API Key。Key 不发到聊天、邮件、日志或截图，不内置账号和密钥。已有 Key 用户三步：**粘贴个人 Key → 选择模型 → 确认添加**。粘贴约 500ms 后自动读取目录与余额，只在认证目录查询成功后保存，失败不覆盖旧凭据，当前会话不借旧账户测试。空白草稿不清除旧 Key，只有专用“忘记本机 Key”入口清除；新 Key 验证失败后须主动恢复原账户。充值后返回页面自动只读刷新目录与余额。
-4. 在「对话候选」选模型。图片、视频、音频、类型待确认或无权限模型禁止付费测试。只在本人点击标有“可能产生费用”的测试按钮时发模型请求；已有同 ID 或内置同名不覆盖、不重测。单项失败时在原确认范围内继续其余适合验证的模型；认证、额度、全局网络等异常暂停。逐项显示通过、明确失败、结果未知与尚未执行，批次不全通过默认不写入；可明确选择只添加已通过项，不重测。结果未知可能已计费，须先核对实际用量并明确同意再次测试；不会自动重试或重放。提交时可停止后续测试，已发送请求可能仍产生费用。
-5. 只有配置真正写入并回读校验成功才显示实际新增模型数量与 ID。回 WorkBuddy 新建对话，打开模型选择器，在「自定义」核对。腾讯官方 WorkBuddy 5.1+ 支持配置热更新，但本技能本机回读不等于原生菜单已生效，首次写入、追加、撤回热更新尚待真实 Windows 联调。若找不到模型，可展开排查；必要时保存工作，再从 Windows 托盘彻底退出并重新打开。
+1. 在 Windows 电脑下载 ZIP，打开 WorkBuddy「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，导入并启用。只发截图、下载或解压 ZIP 不代表已经启动。
+2. 对具备本机执行许可的 WorkBuddy 说：“启动刚安装的 ai鲲算力（aikun666）技能，帮我打开本机模型配置页面，不自动执行付费测试。”使用实际可运行的 Python 3.9+，优先复用 WorkBuddy 自身环境检测或 Python 官方安装渠道；不绕过系统执行策略。若没有自动打开，可在本人授权的本机终端运行 `py -3 -B scripts/setup.py auth`（或经检测的其他解释器）。优先开启 Edge，失败才用系统浏览器并显示本机地址。
+3. 有 Key 的用户：**粘贴个人 Key → 选择模型 → 确认添加**。没有 Key，按本地图文教程完成邮箱登录、创建个人 Key，核对余额和账户权限。Key 仅在本机隐藏框填写，不发到聊天、邮件、截图或日志。新 Key 验证失败不覆盖旧凭据、不借旧 Key 进行模型请求；仅明确清除入口可清除旧凭据。有效 Key 实时目录替换历史预览。
+4. 选择账号授权的对话模型，核对数量、线路与配置目标。点击「一键写入 WorkBuddy（不产生推理费用）」并确认：只读核验、备份、原子写入、再次回读。**默认不发送任何模型推理请求**。若账号余额不足、无法核对或明确无 API 资格，停止写入；图片、视频、音频、类型未确认或内置同名不乱测、不覆盖。已有模型不重复新增。
+5. 只有配置真实写入并回读成功才显示实际模型与撤回编号。回 WorkBuddy 新建对话，在模型选择器的「自定义」中核对。WorkBuddy 5.1+ 官方支持模型配置热更新，本技能的首次写入、追加及撤回仍待真实 Windows 联调。若找不到模型，展开排查，必要时保存工作并从 Windows 系统托盘完全退出后重开。
 
-## 账号、模型与安全
+## 可选模型验证与五项自检
 
-- 无 Key 时仅显示用户提供的 2026-12-30 历史 224 项目录，只读预览。有效 Key 的实际目录完全替换历史快照，成功空目录就是 0，失败不显示历史模型冒充当前账户结果。余额未知会明确提示，余额不足不导入。
-- 模型工具/图像/推理能力声明依据明确元数据及已知能力规则，不能当作线路工具调用真机通过。是否可选以实时账户目录、宿主支持与实测为准；首次真实对话按本人账户规则计费。
-- 主线路 `https://api.vv666.ai/v1`，备用线路 `https://api.lk666.ai/v1`。仅本机受保护界面使用个人 Key；浏览器不持久化明文 Key；Windows 使用 DPAPI，macOS 使用系统登录钥匙串，Linux 使用权限 0600 文件（未加密）。宿主配置及备份可能含凭据，请勿共享。清除 Key 不会撤销服务商 Key 或删除已写入的宿主模型。
-- 本机服务仅监听 127.0.0.1 随机端口，保留同源鉴权及生命周期限制；页面超时可复制重开指令，多标签旧目标的操作会被拒绝。对于异常中断留下的未知请求，会保留本机不可逆风险标记，重开不会自动重发；请先查真实用量，再明确确认。未验证的能力声明不可当作实际工具调用结果，不更改全局代理或安全配置。
-- 安装但未初始化 WorkBuddy 或配置目录不明确时先「重新检测」。需要通用 OpenAI-compatible Chat Completions 参数时显式选择通用 API 模式，只向本人提供已验证的标准参数，不替换其他客户端配置。
-- 原配置备份、撤回、同 ID 防重复与安全写入保留。详细见包内 README.txt、SKILL.md 和离线 `scripts/web/guide.html`。手机连接电脑使用需电脑在线，手机云端模式不能代替本机安装。
-- [WorkBuddy 官方模型说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model) · [腾讯更新日志](https://wb.tencentbuddy.com/docs/workbuddy/Changelog)
+- 点单个「测一下」并本人明确确认后，最多一次文本请求、另可选一次已获准的工具请求（可能计费）；明确否定与未知工具能力不发送工具请求。单测不自动写入，单测失败不强制阻断零推理配置写入。成功回执同范围复用，未知结果必须先核对实际用量并明确确认后才可重试；不自动重发。声明、推定和实际测试分开。
+- 「一键检测并修复」只读核对 WorkBuddy 目标、账户目录及余额、两固定端点无 Key 可达性、配置和最近三笔本站备份记录、脱敏诊断。各自修复动作须另行预览确认，不自动更换 Key、切换线路、替换供应商或执行付费请求。
+- 主线路 `https://api.vv666.ai/v1`，备用线路 `https://api.lk666.ai/v1`。公开 manifest 固定 HTTPS 无鉴权读取，异步短超时；失败使用内置或有效缓存。仅更新许可范围内显示及推荐、已知两线路优先级，不会远程执行代码、替换已有配置或改变 Key 目的地址；新版仅提示手动下载。
+- 无 Key 只读展示 2026-12-30 历史 224 项，不代表当前账号权限。有效 Key 的目录动态展示，成功空目录就是 0，认证失败不会冒充实时目录。账户资格或余额未核实阻断操作；可选模型测试及实际聊天、工具调用按账户规则计费。
+- Windows 选择器凭据使用当前用户 DPAPI；浏览器不持久化明文 Key；宿主 models.json 与本机备份可能含个人密钥，请谨慎保管。仅本机随机回环服务、同源鉴权、多标签/进程目标保护、限时心跳；失联中文恢复，未知请求不自动重发。仅本机环回探活绕过代理，外部网络遵循系统代理。
+- 手机端需连接已配置且在线的电脑使用，手机云端不能代替本机安装。通用 OpenAI-compatible API 参数为独立只读入口，不配置其他客户端。详细见包内 README.txt、SKILL.md、离线 guide.html。
+
+[WorkBuddy 官方模型说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model) · [腾讯更新日志](https://wb.tencentbuddy.com/docs/workbuddy/Changelog)
 
 ## 固定回退版本
 
-[1.1.6 固定提交安装包](https://raw.githubusercontent.com/aikun666com/aikun666com.github.io/54d232aea8d845e400413ae684e767126e251e86/skill/install.zip)，118,456 字节，15 个文件，SHA-256 `9a6e1bb244bd872de05d181061a20d4ef1f9cc057fba5e227b037c1f70faa4ff`。
+[v1.1.7 回退标签安装包](https://raw.githubusercontent.com/aikun666com/aikun666com.github.io/refs/tags/v1.1.7/skill/install.zip)（已核对与旧固定提交逐字节相同）；
 
-[1.1.5 固定提交安装包](https://raw.githubusercontent.com/aikun666com/aikun666com.github.io/a9d63ef46a878a8ccf302b3cb46f4413c33b7b08/skill/install.zip)，112,814 字节，15 个文件，SHA-256 `f822e003ae22aec6e58339d2d8034386750e9689ba50d8101db955e9b2e7dbcc`。请先核对版本与哈希，再自行决定是否回退；回退包不会自动恢复已修改的宿主配置。
+[1.1.7 固定提交安装包](https://raw.githubusercontent.com/aikun666com/aikun666com.github.io/bd3e741e1219206375122abbf1fbaa406f584edb/skill/install.zip)，141,643 字节，15 文件，SHA-256 `50400f43882dc6140863ea5df0e890f1ef378bb3447fa0deb7a5bd2759ab4af3`。
+
+[1.1.6 固定提交安装包](https://raw.githubusercontent.com/aikun666com/aikun666com.github.io/54d232aea8d845e400413ae684e767126e251e86/skill/install.zip)，118,456 字节，15 文件，SHA-256 `9a6e1bb244bd872de05d181061a20d4ef1f9cc057fba5e227b037c1f70faa4ff`。
+
+[1.1.5 固定提交安装包](https://raw.githubusercontent.com/aikun666com/aikun666com.github.io/a9d63ef46a878a8ccf302b3cb46f4413c33b7b08/skill/install.zip)，112,814 字节，15 文件，SHA-256 `f822e003ae22aec6e58339d2d8034386750e9689ba50d8101db955e9b2e7dbcc`。
+
+回退前核对版本和校验值。恢复旧安装包不等于自动恢复宿主模型配置，也不会撤销之前的已发送请求或费用。
 
 官网：https://aikun666.com
