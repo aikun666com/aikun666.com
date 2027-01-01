@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "source": "manual_owner_snapshot",
+  "currency": "lightning_credit",
+  "unit": "per_million_tokens",
+  "reference": {
+    "currency": "lightning_credit",
+    "unit": "per_million_tokens",
+    "input": "3.3541",
+    "output": "16.7706"
+  },
+  "updated_at": "2027-01-01T13:00:00Z",
+  "expires_at": "2027-01-08T13:00:00Z",
+  "models": {
+    "claude-haiku-5-5": {
+      "input": "0.1648",
+      "output": "0.8239"
+    },
+    "deepseek-v4.1-flash": {
+      "input": "0.3684",
+      "output": "1.4738"
+    },
+    "gpt-6.1-sol": {
+      "input": "0.6867",
+      "output": "3.4337"
+    },
+    "gpt-6.3-astra": {
+      "input": "1.1180",
+      "output": "5.5902"
+    },
+    "gemini-helium": {
+      "input": "2.0010",
+      "output": "10.0052"
+    },
+    "claude-sonnet-5-6": {
+      "input": "3.3541",
+      "output": "16.7706"
+    },
+    "claude-opus-5-6": {
+      "input": "6.7082",
+      "output": "33.5412"
+    }
+  }
+}

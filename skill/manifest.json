@@ -1,21 +1,23 @@
 {
   "schema": 1,
-  "latest_version": "1.2.0",
-  "min_supported_version": "1.2.0",
-  "updated_at": "2026-12-31T15:41:24Z",
+  "latest_version": "1.2.1",
+  "min_supported_version": "1.2.1",
+  "updated_at": "2027-01-01T14:21:36Z",
   "endpoints": [
     "https://api.vv666.ai/v1",
     "https://api.lk666.ai/v1"
   ],
   "recommended_models": [
+    "claude-haiku-5-5",
     "gpt-6.3-astra",
+    "gemini-helium",
     "claude-sonnet-5-6",
-    "gemini-3.5-flash"
+    "claude-opus-5-6"
   ],
   "model_capabilities": {
     "gpt-6.1-sol": {
       "kind": "chat",
-      "supportsToolCall": true,
+      "supportsToolCall": false,
       "supportsImages": false,
       "supportsReasoning": false,
       "source": "local_exact_expected_not_tested"
@@ -142,15 +144,15 @@
     "claude-opus-5-6": {
       "kind": "chat",
       "supportsToolCall": true,
-      "supportsImages": true,
-      "supportsReasoning": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
       "source": "local_exact_expected_not_tested"
     },
     "claude-haiku-5-5": {
       "kind": "chat",
       "supportsToolCall": true,
-      "supportsImages": true,
-      "supportsReasoning": true,
+      "supportsImages": false,
+      "supportsReasoning": false,
       "source": "local_exact_expected_not_tested"
     },
     "claude-opus-5-5": {
@@ -452,6 +454,13 @@
       "supportsToolCall": true,
       "supportsImages": false,
       "supportsReasoning": false,
+      "source": "local_exact_expected_not_tested"
+    },
+    "gemini-helium": {
+      "kind": "chat",
+      "supportsToolCall": false,
+      "supportsImages": true,
+      "supportsReasoning": true,
       "source": "local_exact_expected_not_tested"
     }
   },
