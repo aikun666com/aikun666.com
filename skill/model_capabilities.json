@@ -1,0 +1,3070 @@
+{
+ "litellm_root_data_license": "MIT License\n\nCopyright (c) 2023 Berri AI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+ "logos": {
+  "Claude": {
+   "path": "labs/anthropic/logo.svg",
+   "sha256": "7dbf450ab558c459b9a0f86d265ae6063560cb164189f78ce705d330f8d1426c"
+  },
+  "DeepSeek": {
+   "path": "labs/deepseek/logo.svg",
+   "sha256": "fdc7613fa261eab83bccf6a2e087cf4d83b9050e9222a874689447ad901a84d5"
+  },
+  "GLM": {
+   "path": "labs/zhipuai/logo.svg",
+   "sha256": "57d355dafab000caa3386066f9df7e179da577729295cb4600d42cec998bc712"
+  },
+  "GPT": {
+   "path": "labs/openai/logo.svg",
+   "sha256": "a495ae1dee53ebf3eab642acb0c6e564ea23ceb7c1565c826f480cb2bf32beda"
+  },
+  "Gemini": {
+   "path": "labs/google/logo.svg",
+   "sha256": "32768e91724a46b8f06c3999b491984ef7974194057cc617658635df4ea65240"
+  },
+  "Grok": {
+   "path": "labs/xai/logo.svg",
+   "sha256": "ba49a4f1fa9a013612a184fb0a7c19857cf75eab051e7c03573cb05f02fe5924"
+  },
+  "Kimi": {
+   "path": "labs/moonshotai/logo.svg",
+   "sha256": "fb10fd4231a3b3785f866d3c78ff521a79d614a8cf87c369575cf916078d5141"
+  },
+  "MiMo": {
+   "path": "labs/xiaomi/logo.svg",
+   "sha256": "079225d086f52e3e6377c937ae3c6e50298bf7b69efcf9e78742a66696ad42ed"
+  },
+  "MiniMax": {
+   "path": "labs/minimax/logo.svg",
+   "sha256": "f3200b68c5d7d6a0b25f6c097e6a818808fe8b5aa17b7190ef702ac8a17988de"
+  },
+  "Qwen": {
+   "path": "labs/alibaba/logo.svg",
+   "sha256": "5f4c48b021079424f030d9e960440ee8741fb8113ec63464ee8c22c099671b92"
+  },
+  "Step": {
+   "path": "providers/stepfun/logo.svg",
+   "sha256": "9615b38126d8345e4cb70a1b37cb58e2ae556aeb8ed78835ac143a9675b84741"
+  },
+  "混元": {
+   "path": "labs/tencent/logo.svg",
+   "sha256": "88eb9638dd57e13df225f2b8e8094703abb5924810aa978c8744e635f1b7f2ed"
+  },
+  "豆包": {
+   "path": "labs/bytedance-seed/logo.svg",
+   "sha256": "466de69da0b490b5c7b4e017eadcaaad5702d01c0f5721e8c652daafb6c427e8"
+  }
+ },
+ "model_count": 89,
+ "models": {
+  "MiniMax-M2.7": {
+   "evidence": {
+    "maxOutputTokens": "providers/minimax/models/MiniMax-M2.7.toml#limit.output",
+    "supportsImages": "providers/minimax/models/MiniMax-M2.7.toml#modalities.input",
+    "supportsReasoning": "providers/minimax/models/MiniMax-M2.7.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/minimax/models/MiniMax-M2.7.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/minimax/models/MiniMax-M2.7.toml",
+    "providers/minimax-cn/models/MiniMax-M2.7.toml",
+    "models/minimax/MiniMax-M2.7.toml"
+   ],
+   "owner": "minimax",
+   "status": "upstream"
+  },
+  "MiniMax-M3": {
+   "evidence": {
+    "maxOutputTokens": "providers/minimax/models/MiniMax-M3.toml#limit.output",
+    "supportsImages": "providers/minimax/models/MiniMax-M3.toml#modalities.input",
+    "supportsReasoning": "providers/minimax/models/MiniMax-M3.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/minimax/models/MiniMax-M3.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 524288,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/minimax/models/MiniMax-M3.toml",
+    "providers/minimax-cn/models/MiniMax-M3.toml",
+    "models/minimax/MiniMax-M3.toml",
+    "LiteLLM:minimax/MiniMax-M3"
+   ],
+   "owner": "minimax",
+   "status": "upstream"
+  },
+  "MiniMax-M3.1-Flash": {
+   "evidence": {
+    "maxOutputTokens": "models/minimax/MiniMax-M3.1-Flash.toml#limit.output",
+    "reasoning": "providers/minimax/models/MiniMax-M3.1-Flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/minimax/MiniMax-M3.1-Flash.toml#modalities.input",
+    "supportsReasoning": "providers/minimax/models/MiniMax-M3.1-Flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/minimax/models/MiniMax-M3.1-Flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 524288,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/minimax/models/MiniMax-M3.1-Flash.toml",
+    "providers/minimax-cn/models/MiniMax-M3.1-Flash.toml",
+    "models/minimax/MiniMax-M3.1-Flash.toml",
+    "LiteLLM:minimax/MiniMax-M3.1-Flash"
+   ],
+   "owner": "minimax",
+   "status": "upstream"
+  },
+  "MiniMax-M4": {
+   "evidence": {
+    "maxOutputTokens": "models/minimax/MiniMax-M4.toml#limit.output",
+    "reasoning": "providers/minimax/models/MiniMax-M4.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/minimax/MiniMax-M4.toml#modalities.input",
+    "supportsReasoning": "providers/minimax/models/MiniMax-M4.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/minimax/models/MiniMax-M4.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/minimax/models/MiniMax-M4.toml",
+    "providers/minimax-cn/models/MiniMax-M4.toml",
+    "models/minimax/MiniMax-M4.toml"
+   ],
+   "owner": "minimax",
+   "status": "upstream"
+  },
+  "claude-fable-5": {
+   "evidence": {
+    "maxOutputTokens": "providers/anthropic/models/claude-fable-5.toml#limit.output",
+    "supportsImages": "providers/anthropic/models/claude-fable-5.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-fable-5.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-fable-5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-fable-5.toml",
+    "models/anthropic/claude-fable-5.toml",
+    "LiteLLM:claude-fable-5"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-fable-5-1": {
+   "evidence": {
+    "maxOutputTokens": "models/anthropic/claude-fable-5-1.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-fable-5-1.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-fable-5-1.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-fable-5-1.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-fable-5-1.toml",
+    "models/anthropic/claude-fable-5-1.toml",
+    "LiteLLM:claude-fable-5-1"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-fable-5-2": {
+   "evidence": {
+    "maxOutputTokens": "models/anthropic/claude-fable-5-2.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-fable-5-2.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-fable-5-2.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-fable-5-2.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-fable-5-2.toml",
+    "models/anthropic/claude-fable-5-2.toml",
+    "LiteLLM:claude-fable-5-2"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-haiku-4-5-20251001": {
+   "evidence": {
+    "maxOutputTokens": "providers/anthropic/models/claude-haiku-4-5-20251001.toml#limit.output",
+    "supportsImages": "providers/anthropic/models/claude-haiku-4-5-20251001.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-haiku-4-5-20251001.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-haiku-4-5-20251001.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 64000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-haiku-4-5-20251001.toml",
+    "models/anthropic/claude-haiku-4-5-20251001.toml",
+    "LiteLLM:claude-haiku-4-5-20251001"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-haiku-5-5": {
+   "evidence": {
+    "contextWindow": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "maxInputTokens": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "reasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsImages": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsReasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsToolCall": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-haiku-5-5.toml",
+    "models/anthropic/claude-haiku-5-5.toml",
+    "LiteLLM:claude-haiku-5-5"
+   ],
+   "owner": "anthropic",
+   "status": "local_override",
+   "upstream_evidence": {
+    "maxOutputTokens": "models/anthropic/claude-haiku-5-5.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-haiku-5-5.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-haiku-5-5.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-haiku-5-5.toml#capabilities.tools.supported"
+   },
+   "upstream_fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   }
+  },
+  "claude-opus-4-6": {
+   "evidence": {
+    "maxOutputTokens": "providers/anthropic/models/claude-opus-4-6.toml#limit.output",
+    "supportsImages": "providers/anthropic/models/claude-opus-4-6.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-opus-4-6.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-opus-4-6.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-opus-4-6.toml",
+    "models/anthropic/claude-opus-4-6.toml",
+    "LiteLLM:claude-opus-4-6"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-opus-4-7": {
+   "evidence": {
+    "maxOutputTokens": "providers/anthropic/models/claude-opus-4-7.toml#limit.output",
+    "supportsImages": "providers/anthropic/models/claude-opus-4-7.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-opus-4-7.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-opus-4-7.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-opus-4-7.toml",
+    "models/anthropic/claude-opus-4-7.toml",
+    "LiteLLM:claude-opus-4-7"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-opus-4-8": {
+   "evidence": {
+    "maxOutputTokens": "providers/anthropic/models/claude-opus-4-8.toml#limit.output",
+    "supportsImages": "providers/anthropic/models/claude-opus-4-8.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-opus-4-8.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-opus-4-8.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-opus-4-8.toml",
+    "models/anthropic/claude-opus-4-8.toml",
+    "LiteLLM:claude-opus-4-8"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-opus-5": {
+   "evidence": {
+    "maxOutputTokens": "models/anthropic/claude-opus-5.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-opus-5.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-opus-5.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-opus-5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-opus-5.toml",
+    "models/anthropic/claude-opus-5.toml",
+    "LiteLLM:claude-opus-5"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-opus-5-5": {
+   "evidence": {
+    "maxOutputTokens": "models/anthropic/claude-opus-5-5.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-opus-5-5.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-opus-5-5.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-opus-5-5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-opus-5-5.toml",
+    "models/anthropic/claude-opus-5-5.toml",
+    "LiteLLM:claude-opus-5-5"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-opus-5-6": {
+   "evidence": {
+    "contextWindow": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "maxInputTokens": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "reasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsImages": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsReasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsToolCall": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-opus-5-6.toml",
+    "models/anthropic/claude-opus-5-6.toml",
+    "LiteLLM:claude-opus-5-6"
+   ],
+   "owner": "anthropic",
+   "status": "local_override",
+   "upstream_evidence": {
+    "maxOutputTokens": "models/anthropic/claude-opus-5-6.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-opus-5-6.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-opus-5-6.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "models/anthropic/claude-opus-5-6.toml#capabilities.tools.supported"
+   },
+   "upstream_fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   }
+  },
+  "claude-sonnet-5": {
+   "evidence": {
+    "maxOutputTokens": "providers/anthropic/models/claude-sonnet-5.toml#limit.output",
+    "supportsImages": "providers/anthropic/models/claude-sonnet-5.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-sonnet-5.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-sonnet-5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-sonnet-5.toml",
+    "models/anthropic/claude-sonnet-5.toml",
+    "LiteLLM:claude-sonnet-5"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-sonnet-5-5": {
+   "evidence": {
+    "maxOutputTokens": "models/anthropic/claude-sonnet-5-5.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-sonnet-5-5.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-sonnet-5-5.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/anthropic/models/claude-sonnet-5-5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-sonnet-5-5.toml",
+    "models/anthropic/claude-sonnet-5-5.toml",
+    "LiteLLM:claude-sonnet-5-5"
+   ],
+   "owner": "anthropic",
+   "status": "upstream"
+  },
+  "claude-sonnet-5-6": {
+   "evidence": {
+    "contextWindow": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "maxInputTokens": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "reasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsImages": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsReasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsToolCall": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/anthropic/models/claude-sonnet-5-6.toml",
+    "models/anthropic/claude-sonnet-5-6.toml",
+    "LiteLLM:claude-sonnet-5-6"
+   ],
+   "owner": "anthropic",
+   "status": "local_override",
+   "upstream_evidence": {
+    "maxOutputTokens": "models/anthropic/claude-sonnet-5-6.toml#limit.output",
+    "supportsImages": "models/anthropic/claude-sonnet-5-6.toml#modalities.input",
+    "supportsReasoning": "providers/anthropic/models/claude-sonnet-5-6.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "models/anthropic/claude-sonnet-5-6.toml#capabilities.tools.supported"
+   },
+   "upstream_fields": {
+    "maxOutputTokens": 128000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   }
+  },
+  "coze-2-2-turbo-261215": {
+   "evidence": {
+    "maxOutputTokens": "models/bytedance-seed/coze-2.2-turbo.toml#limit.output",
+    "reasoning": "providers/volcengine/models/coze-2-2-turbo-261215.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/coze-2-2-turbo-261215.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/coze-2-2-turbo-261215.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/coze-2.2-turbo.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/coze-2-2-turbo-261215.toml",
+    "models/bytedance-seed/coze-2.2-turbo.toml"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "deepseek-v4-flash": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:deepseek-v4-flash#max_input_tokens",
+    "maxInputTokens": "LiteLLM:deepseek-v4-flash#max_input_tokens",
+    "maxOutputTokens": "providers/deepseek/models/deepseek-v4-flash.toml#limit.output",
+    "reasoning": "providers/deepseek/models/deepseek-v4-flash.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/deepseek/deepseek-v4-flash.toml#modalities.input",
+    "supportsReasoning": "providers/deepseek/models/deepseek-v4-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/deepseek/models/deepseek-v4-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 393216,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/deepseek/models/deepseek-v4-flash.toml",
+    "models/deepseek/deepseek-v4-flash.toml",
+    "LiteLLM:deepseek-v4-flash"
+   ],
+   "owner": "deepseek",
+   "status": "upstream"
+  },
+  "deepseek-v4-flash-0731": {
+   "evidence": {
+    "maxOutputTokens": "models/deepseek/deepseek-v4-flash-0731.toml#limit.output",
+    "supportsImages": "models/deepseek/deepseek-v4-flash-0731.toml#modalities.input",
+    "supportsReasoning": "models/deepseek/deepseek-v4-flash-0731.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/deepseek/deepseek-v4-flash-0731.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 384000,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "models/deepseek/deepseek-v4-flash-0731.toml"
+   ],
+   "owner": "deepseek",
+   "status": "upstream"
+  },
+  "deepseek-v4-flash-vision-exp": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:deepseek-v4-flash-vision-exp#max_input_tokens",
+    "maxInputTokens": "LiteLLM:deepseek-v4-flash-vision-exp#max_input_tokens",
+    "maxOutputTokens": "providers/deepseek/models/deepseek-v4-flash-vision-exp.toml#limit.output",
+    "reasoning": "providers/deepseek/models/deepseek-v4-flash-vision-exp.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/deepseek/deepseek-v4-flash-vision-exp.toml#modalities.input",
+    "supportsReasoning": "providers/deepseek/models/deepseek-v4-flash-vision-exp.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/deepseek/models/deepseek-v4-flash-vision-exp.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 393216,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/deepseek/models/deepseek-v4-flash-vision-exp.toml",
+    "models/deepseek/deepseek-v4-flash-vision-exp.toml",
+    "LiteLLM:deepseek-v4-flash-vision-exp"
+   ],
+   "owner": "deepseek",
+   "status": "upstream"
+  },
+  "deepseek-v4-pro": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:deepseek-v4-pro#max_input_tokens",
+    "maxInputTokens": "LiteLLM:deepseek-v4-pro#max_input_tokens",
+    "maxOutputTokens": "providers/deepseek/models/deepseek-v4-pro.toml#limit.output",
+    "reasoning": "providers/deepseek/models/deepseek-v4-pro.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/deepseek/deepseek-v4-pro.toml#modalities.input",
+    "supportsReasoning": "providers/deepseek/models/deepseek-v4-pro.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/deepseek/models/deepseek-v4-pro.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 393216,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/deepseek/models/deepseek-v4-pro.toml",
+    "models/deepseek/deepseek-v4-pro.toml",
+    "LiteLLM:deepseek-v4-pro"
+   ],
+   "owner": "deepseek",
+   "status": "upstream"
+  },
+  "deepseek-v4-pro-0813": {
+   "evidence": {
+    "maxOutputTokens": "models/deepseek/deepseek-v4-pro-0813.toml#limit.output",
+    "supportsImages": "models/deepseek/deepseek-v4-pro-0813.toml#modalities.input",
+    "supportsReasoning": "models/deepseek/deepseek-v4-pro-0813.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/deepseek/deepseek-v4-pro-0813.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 384000,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "models/deepseek/deepseek-v4-pro-0813.toml"
+   ],
+   "owner": "deepseek",
+   "status": "upstream"
+  },
+  "deepseek-v4.1-flash": {
+   "evidence": {
+    "maxOutputTokens": "models/deepseek/deepseek-v4.1-flash.toml#limit.output",
+    "supportsImages": "models/deepseek/deepseek-v4.1-flash.toml#modalities.input",
+    "supportsReasoning": "models/deepseek/deepseek-v4.1-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/deepseek/deepseek-v4.1-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 384000,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "models/deepseek/deepseek-v4.1-flash.toml"
+   ],
+   "owner": "deepseek",
+   "status": "upstream"
+  },
+  "doubao-seed-2-0-pro-260215": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/bytedance-seed/seed-2.0-pro.toml#limit.input",
+    "maxInputTokens": "models/bytedance-seed/seed-2.0-pro.toml#limit.input",
+    "maxOutputTokens": "models/bytedance-seed/seed-2.0-pro.toml#limit.output",
+    "reasoning": "providers/volcengine/models/doubao-seed-2-0-pro-260215.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/doubao-seed-2-0-pro-260215.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/doubao-seed-2-0-pro-260215.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/seed-2.0-pro.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      229000
+     ]
+    },
+    "maxInputTokens": 229376,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/doubao-seed-2-0-pro-260215.toml",
+    "models/bytedance-seed/seed-2.0-pro.toml",
+    "LiteLLM:volcengine/doubao-seed-2-0-pro-260215"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "doubao-seed-2-1-lite-260915": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/volcengine/models/doubao-seed-2-1-lite-260915.toml#limit.input",
+    "maxInputTokens": "providers/volcengine/models/doubao-seed-2-1-lite-260915.toml#limit.input",
+    "maxOutputTokens": "models/bytedance-seed/seed-2.1-lite.toml#limit.output",
+    "reasoning": "providers/volcengine/models/doubao-seed-2-1-lite-260915.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/doubao-seed-2-1-lite-260915.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/doubao-seed-2-1-lite-260915.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/seed-2.1-lite.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/doubao-seed-2-1-lite-260915.toml",
+    "models/bytedance-seed/seed-2.1-lite.toml",
+    "LiteLLM:volcengine/doubao-seed-2-1-lite-260915"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "doubao-seed-2-1-pro-260628": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/volcengine/models/doubao-seed-2-1-pro-260628.toml#limit.input",
+    "maxInputTokens": "providers/volcengine/models/doubao-seed-2-1-pro-260628.toml#limit.input",
+    "maxOutputTokens": "models/bytedance-seed/seed-2.1-pro.toml#limit.output",
+    "reasoning": "providers/volcengine/models/doubao-seed-2-1-pro-260628.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/doubao-seed-2-1-pro-260628.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/doubao-seed-2-1-pro-260628.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/seed-2.1-pro.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      262000
+     ]
+    },
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/doubao-seed-2-1-pro-260628.toml",
+    "models/bytedance-seed/seed-2.1-pro.toml",
+    "LiteLLM:volcengine/doubao-seed-2-1-pro-260628"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "doubao-seed-2-1-turbo-260628": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:volcengine/doubao-seed-2-1-turbo-260628#max_input_tokens",
+    "maxInputTokens": "LiteLLM:volcengine/doubao-seed-2-1-turbo-260628#max_input_tokens",
+    "maxOutputTokens": "models/bytedance-seed/seed-2.1-turbo.toml#limit.output",
+    "reasoning": "providers/volcengine/models/doubao-seed-2-1-turbo-260628.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/doubao-seed-2-1-turbo-260628.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/doubao-seed-2-1-turbo-260628.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/seed-2.1-turbo.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      256000
+     ]
+    },
+    "maxInputTokens": 256000,
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/doubao-seed-2-1-turbo-260628.toml",
+    "models/bytedance-seed/seed-2.1-turbo.toml",
+    "LiteLLM:volcengine/doubao-seed-2-1-turbo-260628"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "doubao-seed-character-260628": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/bytedance-seed/seed-character.toml#limit.input",
+    "maxInputTokens": "models/bytedance-seed/seed-character.toml#limit.input",
+    "maxOutputTokens": "models/bytedance-seed/seed-character.toml#limit.output",
+    "reasoning": "providers/volcengine/models/doubao-seed-character-260628.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/doubao-seed-character-260628.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/doubao-seed-character-260628.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/seed-character.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 65000,
+     "supportedLengths": [
+      65000,
+      131000
+     ]
+    },
+    "maxInputTokens": 131072,
+    "maxOutputTokens": 32768,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/doubao-seed-character-260628.toml",
+    "models/bytedance-seed/seed-character.toml"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "doubao-seed-evolving": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/volcengine/models/doubao-seed-evolving.toml#limit.input",
+    "maxInputTokens": "providers/volcengine/models/doubao-seed-evolving.toml#limit.input",
+    "maxOutputTokens": "models/bytedance-seed/seed-evolving.toml#limit.output",
+    "reasoning": "providers/volcengine/models/doubao-seed-evolving.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/volcengine/models/doubao-seed-evolving.toml#modalities.input",
+    "supportsReasoning": "providers/volcengine/models/doubao-seed-evolving.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/bytedance-seed/seed-evolving.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/volcengine/models/doubao-seed-evolving.toml",
+    "models/bytedance-seed/seed-evolving.toml"
+   ],
+   "owner": "bytedance-seed",
+   "status": "upstream"
+  },
+  "gemini-3-flash-preview": {
+   "evidence": {
+    "maxOutputTokens": "providers/google/models/gemini-3-flash-preview.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3-flash-preview.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/google/models/gemini-3-flash-preview.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3-flash-preview.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3-flash-preview.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3-flash-preview.toml",
+    "models/google/gemini-3-flash-preview.toml",
+    "LiteLLM:gemini/gemini-3-flash-preview"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3-pro-preview": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-3-pro-preview.toml#limit.output",
+    "supportsImages": "models/google/gemini-3-pro-preview.toml#modalities.input",
+    "supportsReasoning": "models/google/gemini-3-pro-preview.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/google/gemini-3-pro-preview.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "models/google/gemini-3-pro-preview.toml"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-3.1-flash-lite-preview.toml#limit.output",
+    "supportsImages": "models/google/gemini-3.1-flash-lite-preview.toml#modalities.input",
+    "supportsReasoning": "models/google/gemini-3.1-flash-lite-preview.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/google/gemini-3.1-flash-lite-preview.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "models/google/gemini-3.1-flash-lite-preview.toml",
+    "LiteLLM:gemini/gemini-3.1-flash-lite-preview"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.1-pro-preview": {
+   "evidence": {
+    "maxOutputTokens": "providers/google/models/gemini-3.1-pro-preview.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3.1-pro-preview.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/google/models/gemini-3.1-pro-preview.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3.1-pro-preview.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3.1-pro-preview.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3.1-pro-preview.toml",
+    "models/google/gemini-3.1-pro-preview.toml",
+    "LiteLLM:gemini/gemini-3.1-pro-preview"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.5-flash": {
+   "evidence": {
+    "maxOutputTokens": "providers/google/models/gemini-3.5-flash.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3.5-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/google/models/gemini-3.5-flash.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3.5-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3.5-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3.5-flash.toml",
+    "models/google/gemini-3.5-flash.toml",
+    "LiteLLM:gemini/gemini-3.5-flash"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.5-flash-lite": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-3.5-flash-lite.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3.5-flash-lite.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-3.5-flash-lite.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3.5-flash-lite.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3.5-flash-lite.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3.5-flash-lite.toml",
+    "models/google/gemini-3.5-flash-lite.toml",
+    "LiteLLM:gemini/gemini-3.5-flash-lite"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.6-flash": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-3.6-flash.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3.6-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-3.6-flash.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3.6-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3.6-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3.6-flash.toml",
+    "models/google/gemini-3.6-flash.toml",
+    "LiteLLM:gemini/gemini-3.6-flash"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.7-flash": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-3.7-flash.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3.7-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-3.7-flash.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3.7-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3.7-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3.7-flash.toml",
+    "models/google/gemini-3.7-flash.toml",
+    "LiteLLM:gemini/gemini-3.7-flash"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-3.8-flash": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-3.8-flash.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-3.8-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-3.8-flash.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-3.8-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-3.8-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-3.8-flash.toml",
+    "models/google/gemini-3.8-flash.toml",
+    "LiteLLM:gemini/gemini-3.8-flash"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-4-carbon": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-4-carbon.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-4-carbon.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-4-carbon.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-4-carbon.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-4-carbon.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-4-carbon.toml",
+    "models/google/gemini-4-carbon.toml",
+    "LiteLLM:gemini/gemini-4-carbon"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-4-hydrogen": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-4-hydrogen.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-4-hydrogen.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-4-hydrogen.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-4-hydrogen.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-4-hydrogen.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-4-hydrogen.toml",
+    "models/google/gemini-4-hydrogen.toml",
+    "LiteLLM:gemini/gemini-4-hydrogen"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-4-neon": {
+   "evidence": {
+    "maxOutputTokens": "models/google/gemini-4-neon.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-4-neon.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-4-neon.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-4-neon.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-4-neon.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/google/models/gemini-4-neon.toml",
+    "models/google/gemini-4-neon.toml",
+    "LiteLLM:gemini/gemini-4-neon"
+   ],
+   "owner": "google",
+   "status": "upstream"
+  },
+  "gemini-helium": {
+   "evidence": {
+    "contextWindow": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "maxInputTokens": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "reasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsImages": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsReasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsToolCall": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      1000000
+     ]
+    },
+    "maxInputTokens": 1048576,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": false
+   },
+   "matches": [
+    "providers/google/models/gemini-helium.toml",
+    "models/google/gemini-helium.toml",
+    "LiteLLM:gemini/gemini-helium"
+   ],
+   "owner": "google",
+   "status": "local_override",
+   "upstream_evidence": {
+    "maxOutputTokens": "models/google/gemini-helium.toml#limit.output",
+    "reasoning": "providers/google/models/gemini-helium.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/google/gemini-helium.toml#modalities.input",
+    "supportsReasoning": "providers/google/models/gemini-helium.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/google/models/gemini-helium.toml#capabilities.tools.supported"
+   },
+   "upstream_fields": {
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   }
+  },
+  "glm-5.2": {
+   "evidence": {
+    "maxOutputTokens": "models/zhipuai/glm-5.2.toml#limit.output",
+    "reasoning": "providers/zhipuai/models/glm-5.2.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/zhipuai/glm-5.2.toml#modalities.input",
+    "supportsReasoning": "providers/zhipuai/models/glm-5.2.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/zhipuai/models/glm-5.2.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/zhipuai/models/glm-5.2.toml",
+    "providers/zai/models/glm-5.2.toml",
+    "models/zhipuai/glm-5.2.toml",
+    "LiteLLM:zai/glm-5.2"
+   ],
+   "owner": "zhipuai",
+   "status": "upstream"
+  },
+  "glm-5.3": {
+   "evidence": {
+    "maxOutputTokens": "models/zhipuai/glm-5.3.toml#limit.output",
+    "reasoning": "providers/zhipuai/models/glm-5.3.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/zhipuai/glm-5.3.toml#modalities.input",
+    "supportsReasoning": "providers/zhipuai/models/glm-5.3.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/zhipuai/models/glm-5.3.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/zhipuai/models/glm-5.3.toml",
+    "providers/zai/models/glm-5.3.toml",
+    "models/zhipuai/glm-5.3.toml",
+    "LiteLLM:zai/glm-5.3"
+   ],
+   "owner": "zhipuai",
+   "status": "upstream"
+  },
+  "glm-5.3-flash": {
+   "evidence": {
+    "maxOutputTokens": "models/zhipuai/glm-5.3-flash.toml#limit.output",
+    "reasoning": "providers/zhipuai/models/glm-5.3-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/zhipuai/glm-5.3-flash.toml#modalities.input",
+    "supportsReasoning": "providers/zhipuai/models/glm-5.3-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/zhipuai/models/glm-5.3-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/zhipuai/models/glm-5.3-flash.toml",
+    "providers/zai/models/glm-5.3-flash.toml",
+    "models/zhipuai/glm-5.3-flash.toml",
+    "LiteLLM:zai/glm-5.3-flash"
+   ],
+   "owner": "zhipuai",
+   "status": "upstream"
+  },
+  "glm-5.3-flashx": {
+   "evidence": {
+    "maxOutputTokens": "models/zhipuai/glm-5.3-flashx.toml#limit.output",
+    "reasoning": "providers/zhipuai/models/glm-5.3-flashx.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/zhipuai/glm-5.3-flashx.toml#modalities.input",
+    "supportsReasoning": "providers/zhipuai/models/glm-5.3-flashx.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/zhipuai/models/glm-5.3-flashx.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/zhipuai/models/glm-5.3-flashx.toml",
+    "providers/zai/models/glm-5.3-flashx.toml",
+    "models/zhipuai/glm-5.3-flashx.toml"
+   ],
+   "owner": "zhipuai",
+   "status": "upstream"
+  },
+  "glm-5.4": {
+   "evidence": {
+    "maxOutputTokens": "models/zhipuai/glm-5.4.toml#limit.output",
+    "reasoning": "providers/zhipuai/models/glm-5.4.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/zhipuai/glm-5.4.toml#modalities.input",
+    "supportsReasoning": "providers/zhipuai/models/glm-5.4.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/zhipuai/models/glm-5.4.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/zhipuai/models/glm-5.4.toml",
+    "providers/zai/models/glm-5.4.toml",
+    "models/zhipuai/glm-5.4.toml",
+    "LiteLLM:zai/glm-5.4"
+   ],
+   "owner": "zhipuai",
+   "status": "upstream"
+  },
+  "gpt-4o": {
+   "evidence": {
+    "maxOutputTokens": "providers/openai/models/gpt-4o.toml#limit.output",
+    "supportsImages": "providers/openai/models/gpt-4o.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-4o.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-4o.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 16384,
+    "supportsImages": true,
+    "supportsReasoning": false,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-4o.toml",
+    "models/openai/gpt-4o.toml",
+    "LiteLLM:gpt-4o"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.2": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/openai/models/gpt-5.2.toml#limit.input",
+    "maxInputTokens": "providers/openai/models/gpt-5.2.toml#limit.input",
+    "maxOutputTokens": "providers/openai/models/gpt-5.2.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.2.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/openai/models/gpt-5.2.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.2.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.2.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      272000
+     ]
+    },
+    "maxInputTokens": 272000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.2.toml",
+    "models/openai/gpt-5.2.toml",
+    "LiteLLM:gpt-5.2"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.4": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/openai/models/gpt-5.4.toml#limit.input",
+    "maxInputTokens": "providers/openai/models/gpt-5.4.toml#limit.input",
+    "maxOutputTokens": "providers/openai/models/gpt-5.4.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.4.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/openai/models/gpt-5.4.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.4.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.4.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.4.toml",
+    "models/openai/gpt-5.4.toml",
+    "LiteLLM:gpt-5.4"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.4-mini": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/openai/models/gpt-5.4-mini.toml#limit.input",
+    "maxInputTokens": "providers/openai/models/gpt-5.4-mini.toml#limit.input",
+    "maxOutputTokens": "providers/openai/models/gpt-5.4-mini.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.4-mini.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/openai/models/gpt-5.4-mini.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.4-mini.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.4-mini.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      272000
+     ]
+    },
+    "maxInputTokens": 272000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.4-mini.toml",
+    "models/openai/gpt-5.4-mini.toml",
+    "LiteLLM:gpt-5.4-mini"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.4-nano": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/openai/models/gpt-5.4-nano.toml#limit.input",
+    "maxInputTokens": "providers/openai/models/gpt-5.4-nano.toml#limit.input",
+    "maxOutputTokens": "providers/openai/models/gpt-5.4-nano.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.4-nano.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/openai/models/gpt-5.4-nano.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.4-nano.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.4-nano.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      272000
+     ]
+    },
+    "maxInputTokens": 272000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.4-nano.toml",
+    "models/openai/gpt-5.4-nano.toml",
+    "LiteLLM:gpt-5.4-nano"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.5": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= providers/openai/models/gpt-5.5.toml#limit.input",
+    "maxInputTokens": "providers/openai/models/gpt-5.5.toml#limit.input",
+    "maxOutputTokens": "providers/openai/models/gpt-5.5.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.5.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/openai/models/gpt-5.5.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.5.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.5.toml",
+    "models/openai/gpt-5.5.toml",
+    "LiteLLM:gpt-5.5"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.6-luna": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-5.6-luna.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-5.6-luna.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-5.6-luna.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.6-luna.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-5.6-luna.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.6-luna.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.6-luna.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.6-luna.toml",
+    "models/openai/gpt-5.6-luna.toml",
+    "LiteLLM:gpt-5.6-luna"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.6-sol": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-5.6-sol.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-5.6-sol.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-5.6-sol.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.6-sol.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-5.6-sol.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.6-sol.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.6-sol.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.6-sol.toml",
+    "models/openai/gpt-5.6-sol.toml",
+    "LiteLLM:gpt-5.6-sol"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-5.6-terra": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-5.6-terra.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-5.6-terra.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-5.6-terra.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-5.6-terra.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-5.6-terra.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-5.6-terra.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-5.6-terra.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-5.6-terra.toml",
+    "models/openai/gpt-5.6-terra.toml",
+    "LiteLLM:gpt-5.6-terra"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6-astra": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6-astra.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6-astra.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6-astra.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6-astra.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6-astra.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6-astra.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6-astra.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6-astra.toml",
+    "models/openai/gpt-6-astra.toml",
+    "LiteLLM:gpt-6-astra"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6-luna": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6-luna.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6-luna.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6-luna.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6-luna.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6-luna.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6-luna.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "models/openai/gpt-6-luna.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6-luna.toml",
+    "models/openai/gpt-6-luna.toml",
+    "LiteLLM:gpt-6-luna"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6-sol": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6-sol.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6-sol.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6-sol.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6-sol.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6-sol.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6-sol.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6-sol.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6-sol.toml",
+    "models/openai/gpt-6-sol.toml",
+    "LiteLLM:gpt-6-sol"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6.1-sol": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6.1-sol.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6.1-sol.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6.1-sol.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6.1-sol.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6.1-sol.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6.1-sol.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6.1-sol.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6.1-sol.toml",
+    "models/openai/gpt-6.1-sol.toml",
+    "LiteLLM:gpt-6.1-sol"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6.1-terra": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6.1-terra.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6.1-terra.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6.1-terra.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6.1-terra.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6.1-terra.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6.1-terra.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6.1-terra.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6.1-terra.toml",
+    "models/openai/gpt-6.1-terra.toml",
+    "LiteLLM:gpt-6.1-terra"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6.2-astra": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6.2-astra.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6.2-astra.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6.2-astra.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6.2-astra.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6.2-astra.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6.2-astra.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6.2-astra.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6.2-astra.toml",
+    "models/openai/gpt-6.2-astra.toml",
+    "LiteLLM:gpt-6.2-astra"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6.2-sol": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6.2-sol.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6.2-sol.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6.2-sol.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6.2-sol.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6.2-sol.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6.2-sol.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6.2-sol.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6.2-sol.toml",
+    "models/openai/gpt-6.2-sol.toml",
+    "LiteLLM:gpt-6.2-sol"
+   ],
+   "owner": "openai",
+   "status": "upstream"
+  },
+  "gpt-6.3-astra": {
+   "evidence": {
+    "contextWindow": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "maxInputTokens": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "maxOutputTokens": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "reasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsImages": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsReasoning": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2",
+    "supportsToolCall": "local:setup.py#dsh_defaults+model_capabilities/DSH 5.13.2"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "medium",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/openai/models/gpt-6.3-astra.toml",
+    "models/openai/gpt-6.3-astra.toml",
+    "LiteLLM:gpt-6.3-astra"
+   ],
+   "owner": "openai",
+   "status": "local_override",
+   "upstream_evidence": {
+    "contextWindow": "local UI tiers <= models/openai/gpt-6.3-astra.toml#limit.input",
+    "maxInputTokens": "models/openai/gpt-6.3-astra.toml#limit.input",
+    "maxOutputTokens": "models/openai/gpt-6.3-astra.toml#limit.output",
+    "reasoning": "providers/openai/models/gpt-6.3-astra.toml#api.chat-completions.capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/openai/gpt-6.3-astra.toml#modalities.input",
+    "supportsReasoning": "providers/openai/models/gpt-6.3-astra.toml#api.chat-completions.capabilities.reasoning.supported",
+    "supportsToolCall": "providers/openai/models/gpt-6.3-astra.toml#capabilities.tools.supported"
+   },
+   "upstream_fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      922000
+     ]
+    },
+    "maxInputTokens": 922000,
+    "maxOutputTokens": 128000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   }
+  },
+  "grok-4.3": {
+   "evidence": {
+    "maxOutputTokens": "providers/xai/models/grok-4.3.toml#limit.output",
+    "reasoning": "providers/xai/models/grok-4.3.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/xai/models/grok-4.3.toml#modalities.input",
+    "supportsReasoning": "providers/xai/models/grok-4.3.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/xai/models/grok-4.3.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 30000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "low",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/xai/models/grok-4.3.toml",
+    "models/xai/grok-4.3.toml",
+    "LiteLLM:xai/grok-4.3"
+   ],
+   "owner": "xai",
+   "status": "upstream"
+  },
+  "grok-4.5": {
+   "evidence": {
+    "maxOutputTokens": "models/xai/grok-4.5.toml#limit.output",
+    "reasoning": "providers/xai/models/grok-4.5.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/xai/models/grok-4.5.toml#modalities.input",
+    "supportsReasoning": "providers/xai/models/grok-4.5.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/xai/models/grok-4.5.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 500000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/xai/models/grok-4.5.toml",
+    "models/xai/grok-4.5.toml",
+    "LiteLLM:xai/grok-4.5"
+   ],
+   "owner": "xai",
+   "status": "upstream"
+  },
+  "grok-4.6": {
+   "evidence": {
+    "maxOutputTokens": "models/xai/grok-4.6.toml#limit.output",
+    "reasoning": "providers/xai/models/grok-4.6.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/xai/models/grok-4.6.toml#modalities.input",
+    "supportsReasoning": "providers/xai/models/grok-4.6.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/xai/models/grok-4.6.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 500000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/xai/models/grok-4.6.toml",
+    "models/xai/grok-4.6.toml",
+    "LiteLLM:xai/grok-4.6"
+   ],
+   "owner": "xai",
+   "status": "upstream"
+  },
+  "grok-4.7": {
+   "evidence": {
+    "maxOutputTokens": "models/xai/grok-4.7.toml#limit.output",
+    "reasoning": "providers/xai/models/grok-4.7.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/xai/models/grok-4.7.toml#modalities.input",
+    "supportsReasoning": "providers/xai/models/grok-4.7.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/xai/models/grok-4.7.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 500000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/xai/models/grok-4.7.toml",
+    "models/xai/grok-4.7.toml",
+    "LiteLLM:xai/grok-4.7"
+   ],
+   "owner": "xai",
+   "status": "upstream"
+  },
+  "hy4-flash": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/tencent/hy4-flash.toml#limit.input",
+    "maxInputTokens": "models/tencent/hy4-flash.toml#limit.input",
+    "maxOutputTokens": "models/tencent/hy4-flash.toml#limit.output",
+    "reasoning": "providers/tencent-tokenhub/models/hy4-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "providers/tencent-tokenhub/models/hy4-flash.toml#modalities.input",
+    "supportsReasoning": "providers/tencent-tokenhub/models/hy4-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/tencent/hy4-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      983000
+     ]
+    },
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/tencent-tokenhub/models/hy4-flash.toml",
+    "models/tencent/hy4-flash.toml",
+    "LiteLLM:tencent/hy4-flash"
+   ],
+   "owner": "tencent",
+   "status": "upstream"
+  },
+  "kimi-k2.6": {
+   "evidence": {
+    "maxOutputTokens": "models/moonshotai/kimi-k2.6.toml#limit.output",
+    "supportsImages": "models/moonshotai/kimi-k2.6.toml#modalities.input",
+    "supportsReasoning": "providers/moonshotai-cn/models/kimi-k2.6.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/moonshotai-cn/models/kimi-k2.6.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 262144,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/moonshotai-cn/models/kimi-k2.6.toml",
+    "models/moonshotai/kimi-k2.6.toml",
+    "LiteLLM:moonshot/kimi-k2.6"
+   ],
+   "owner": "moonshotai",
+   "status": "upstream"
+  },
+  "kimi-k3": {
+   "evidence": {
+    "maxOutputTokens": "models/moonshotai/kimi-k3.toml#limit.output",
+    "reasoning": "providers/moonshotai/models/kimi-k3.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/moonshotai/kimi-k3.toml#modalities.input",
+    "supportsReasoning": "providers/moonshotai/models/kimi-k3.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/moonshotai/kimi-k3.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 1048576,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/moonshotai/models/kimi-k3.toml",
+    "providers/moonshotai-cn/models/kimi-k3.toml",
+    "models/moonshotai/kimi-k3.toml",
+    "LiteLLM:moonshot/kimi-k3"
+   ],
+   "owner": "moonshotai",
+   "status": "upstream"
+  },
+  "kimi-k3.1-pro": {
+   "evidence": {
+    "maxOutputTokens": "models/moonshotai/kimi-k3.1-pro.toml#limit.output",
+    "reasoning": "providers/moonshotai/models/kimi-k3.1-pro.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/moonshotai/kimi-k3.1-pro.toml#modalities.input",
+    "supportsReasoning": "providers/moonshotai/models/kimi-k3.1-pro.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/moonshotai/kimi-k3.1-pro.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 1048576,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/moonshotai/models/kimi-k3.1-pro.toml",
+    "providers/moonshotai-cn/models/kimi-k3.1-pro.toml",
+    "models/moonshotai/kimi-k3.1-pro.toml",
+    "LiteLLM:moonshot/kimi-k3.1-pro"
+   ],
+   "owner": "moonshotai",
+   "status": "upstream"
+  },
+  "kimi/kimi-k2.7-code": {
+   "evidence": {
+    "maxOutputTokens": "models/moonshotai/kimi-k2.7-code.toml#limit.output",
+    "supportsImages": "models/moonshotai/kimi-k2.7-code.toml#modalities.input",
+    "supportsReasoning": "providers/moonshotai-cn/models/kimi-k2.7-code.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/moonshotai-cn/models/kimi-k2.7-code.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 262144,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/moonshotai-cn/models/kimi-k2.7-code.toml",
+    "models/moonshotai/kimi-k2.7-code.toml",
+    "LiteLLM:moonshot/kimi-k2.7-code"
+   ],
+   "owner": "moonshotai",
+   "status": "upstream"
+  },
+  "kimi/kimi-k2.7-code-highspeed": {
+   "evidence": {
+    "maxOutputTokens": "models/moonshotai/kimi-k2.7-code-highspeed.toml#limit.output",
+    "supportsImages": "models/moonshotai/kimi-k2.7-code-highspeed.toml#modalities.input",
+    "supportsReasoning": "providers/moonshotai-cn/models/kimi-k2.7-code-highspeed.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/moonshotai-cn/models/kimi-k2.7-code-highspeed.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 262144,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/moonshotai-cn/models/kimi-k2.7-code-highspeed.toml",
+    "models/moonshotai/kimi-k2.7-code-highspeed.toml"
+   ],
+   "owner": "moonshotai",
+   "status": "upstream"
+  },
+  "mimo-v2.6-flash": {
+   "evidence": {
+    "maxOutputTokens": "models/xiaomi/mimo-v2.6-flash.toml#limit.output",
+    "supportsImages": "models/xiaomi/mimo-v2.6-flash.toml#modalities.input",
+    "supportsReasoning": "providers/xiaomi/models/mimo-v2.6-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/xiaomi/models/mimo-v2.6-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/xiaomi/models/mimo-v2.6-flash.toml",
+    "models/xiaomi/mimo-v2.6-flash.toml",
+    "LiteLLM:xiaomi_mimo/mimo-v2.6-flash"
+   ],
+   "owner": "xiaomi",
+   "status": "upstream"
+  },
+  "mimo-v2.6-pro": {
+   "evidence": {
+    "maxOutputTokens": "models/xiaomi/mimo-v2.6-pro.toml#limit.output",
+    "supportsImages": "models/xiaomi/mimo-v2.6-pro.toml#modalities.input",
+    "supportsReasoning": "providers/xiaomi/models/mimo-v2.6-pro.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/xiaomi/models/mimo-v2.6-pro.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/xiaomi/models/mimo-v2.6-pro.toml",
+    "models/xiaomi/mimo-v2.6-pro.toml",
+    "LiteLLM:xiaomi_mimo/mimo-v2.6-pro"
+   ],
+   "owner": "xiaomi",
+   "status": "upstream"
+  },
+  "qwen3.5-flash": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.5-flash#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.5-flash#max_input_tokens",
+    "maxOutputTokens": "models/alibaba/qwen3.5-flash.toml#limit.output",
+    "supportsImages": "models/alibaba/qwen3.5-flash.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.5-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.5-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 65536,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.5-flash.toml",
+    "providers/alibaba-cn/models/qwen3.5-flash.toml",
+    "models/alibaba/qwen3.5-flash.toml",
+    "LiteLLM:dashscope/qwen3.5-flash"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.5-plus": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.5-plus#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.5-plus#max_input_tokens",
+    "maxOutputTokens": "providers/alibaba/models/qwen3.5-plus.toml#limit.output",
+    "supportsImages": "providers/alibaba/models/qwen3.5-plus.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.5-plus.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.5-plus.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 65536,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.5-plus.toml",
+    "providers/alibaba-cn/models/qwen3.5-plus.toml",
+    "models/alibaba/qwen3.5-plus.toml",
+    "LiteLLM:dashscope/qwen3.5-plus"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.6-flash": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.6-flash#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.6-flash#max_input_tokens",
+    "maxOutputTokens": "providers/alibaba/models/qwen3.6-flash.toml#limit.output",
+    "supportsImages": "providers/alibaba/models/qwen3.6-flash.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.6-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.6-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 65536,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.6-flash.toml",
+    "providers/alibaba-cn/models/qwen3.6-flash.toml",
+    "models/alibaba/qwen3.6-flash.toml",
+    "LiteLLM:dashscope/qwen3.6-flash"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.6-plus": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.6-plus#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.6-plus#max_input_tokens",
+    "maxOutputTokens": "providers/alibaba/models/qwen3.6-plus.toml#limit.output",
+    "supportsImages": "providers/alibaba/models/qwen3.6-plus.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.6-plus.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.6-plus.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 65536,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.6-plus.toml",
+    "providers/alibaba-cn/models/qwen3.6-plus.toml",
+    "models/alibaba/qwen3.6-plus.toml",
+    "LiteLLM:dashscope/qwen3.6-plus"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.7-max": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.7-max#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.7-max#max_input_tokens",
+    "maxOutputTokens": "providers/alibaba/models/qwen3.7-max.toml#limit.output",
+    "supportsImages": "providers/alibaba/models/qwen3.7-max.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.7-max.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.7-max.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 131072,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.7-max.toml",
+    "providers/alibaba-cn/models/qwen3.7-max.toml",
+    "models/alibaba/qwen3.7-max.toml",
+    "LiteLLM:dashscope/qwen3.7-max"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.7-plus": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.7-plus#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.7-plus#max_input_tokens",
+    "maxOutputTokens": "providers/alibaba/models/qwen3.7-plus.toml#limit.output",
+    "supportsImages": "providers/alibaba/models/qwen3.7-plus.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.7-plus.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.7-plus.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 131072,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.7-plus.toml",
+    "providers/alibaba-cn/models/qwen3.7-plus.toml",
+    "models/alibaba/qwen3.7-plus.toml",
+    "LiteLLM:dashscope/qwen3.7-plus"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.8-flash": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.8-flash#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.8-flash#max_input_tokens",
+    "maxOutputTokens": "models/alibaba/qwen3.8-flash.toml#limit.output",
+    "reasoning": "providers/alibaba/models/qwen3.8-flash.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/alibaba/qwen3.8-flash.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.8-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.8-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "xhigh",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.8-flash.toml",
+    "providers/alibaba-cn/models/qwen3.8-flash.toml",
+    "models/alibaba/qwen3.8-flash.toml",
+    "LiteLLM:dashscope/qwen3.8-flash"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.8-max": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen3.8-max#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen3.8-max#max_input_tokens",
+    "maxOutputTokens": "models/alibaba/qwen3.8-max.toml#limit.output",
+    "reasoning": "providers/alibaba/models/qwen3.8-max.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/alibaba/qwen3.8-max.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.8-max.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.8-max.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "xhigh",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.8-max.toml",
+    "providers/alibaba-cn/models/qwen3.8-max.toml",
+    "models/alibaba/qwen3.8-max.toml",
+    "LiteLLM:dashscope/qwen3.8-max"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen3.8-max-0902": {
+   "evidence": {
+    "maxOutputTokens": "models/alibaba/qwen3.8-max-0902.toml#limit.output",
+    "reasoning": "providers/alibaba/models/qwen3.8-max-0902.toml#capabilities.reasoning.effort",
+    "supportsImages": "models/alibaba/qwen3.8-max-0902.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen3.8-max-0902.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen3.8-max-0902.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "canDisableThinking": true,
+     "defaultEffort": "xhigh",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen3.8-max-0902.toml",
+    "providers/alibaba-cn/models/qwen3.8-max-0902.toml",
+    "models/alibaba/qwen3.8-max-0902.toml"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "qwen4-max": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= LiteLLM:dashscope/qwen4-max#max_input_tokens",
+    "maxInputTokens": "LiteLLM:dashscope/qwen4-max#max_input_tokens",
+    "maxOutputTokens": "models/alibaba/qwen4-max.toml#limit.output",
+    "reasoning": "providers/alibaba/models/qwen4-max.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/alibaba/qwen4-max.toml#modalities.input",
+    "supportsReasoning": "providers/alibaba/models/qwen4-max.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "providers/alibaba/models/qwen4-max.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 300000,
+     "supportedLengths": [
+      300000,
+      600000,
+      991000
+     ]
+    },
+    "maxInputTokens": 991808,
+    "maxOutputTokens": 262144,
+    "reasoning": {
+     "canDisableThinking": false,
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "xhigh"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/alibaba/models/qwen4-max.toml",
+    "providers/alibaba-cn/models/qwen4-max.toml",
+    "models/alibaba/qwen4-max.toml",
+    "LiteLLM:dashscope/qwen4-max"
+   ],
+   "owner": "alibaba",
+   "status": "upstream"
+  },
+  "stepfun/step-3.7-flash": {
+   "evidence": {
+    "contextWindow": "local UI tiers <= models/stepfun/step-3.7-flash.toml#limit.input",
+    "maxInputTokens": "models/stepfun/step-3.7-flash.toml#limit.input",
+    "maxOutputTokens": "models/stepfun/step-3.7-flash.toml#limit.output",
+    "reasoning": "providers/stepfun/models/step-3.7-flash.toml#capabilities.reasoning.effort; local UI guard: no explicit upstream toggle",
+    "supportsImages": "models/stepfun/step-3.7-flash.toml#modalities.input",
+    "supportsReasoning": "providers/stepfun/models/step-3.7-flash.toml#capabilities.reasoning.supported",
+    "supportsToolCall": "models/stepfun/step-3.7-flash.toml#capabilities.tools.supported"
+   },
+   "fields": {
+    "contextWindow": {
+     "defaultLength": 128000,
+     "supportedLengths": [
+      128000,
+      256000
+     ]
+    },
+    "maxInputTokens": 256000,
+    "maxOutputTokens": 256000,
+    "reasoning": {
+     "canDisableThinking": false,
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    },
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsToolCall": true
+   },
+   "matches": [
+    "providers/stepfun/models/step-3.7-flash.toml",
+    "models/stepfun/step-3.7-flash.toml"
+   ],
+   "owner": "stepfun",
+   "status": "upstream"
+  }
+ },
+ "models_dev_license": "MIT License\n\nCopyright (c) 2025 models.dev\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+ "policy": "Exact canonical identity or explicit same-author base_model alias only; metadata is not relay verification. Shared context is not input; unknown optional fields omitted. Presets supersede upstream fields.",
+ "schema": 1,
+ "sources": {
+  "litellm.json": {
+   "commit_utc": "2027-01-01T23:07:12Z",
+   "revision": "bf7a83d271e30e63e1fbd8881910ab2f4e8956c6",
+   "sha256": "e18eaae05a8ccf5fb8a4475b21d97c9e7f88354e5c225f06e0001fd3ed8d9bfb",
+   "url": "https://raw.githubusercontent.com/BerriAI/litellm/bf7a83d271e30e63e1fbd8881910ab2f4e8956c6/model_prices_and_context_window.json"
+  },
+  "marketplace": {
+   "sha256": "9d3a576cf149546c23366202d496abc21c93da418e72c021f9d97118505bb2a9",
+   "url": "https://api.cc888.ai/gongkai/moxingguangchang?domain=aikun666.com&type=all"
+  },
+  "models-dev.tar.gz": {
+   "commit_utc": "2027-01-02T00:51:16Z",
+   "revision": "725f2b2d5919030179af61a4debe6eb1ec768419",
+   "sha256": "fd56b4c375bd0bbd646290a315d79483eff68ab118fd6c64ad31ce1de2ae0cba",
+   "url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/725f2b2d5919030179af61a4debe6eb1ec768419"
+  }
+ }
+}
