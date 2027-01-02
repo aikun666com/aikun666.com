@@ -40,5 +40,21 @@
       "input": "6.7082",
       "output": "33.5412"
     }
+  },
+  "owner_ratio_snapshot": {
+    "schema": 1,
+    "source": "owner_supplied_verified_ratio_json",
+    "reference_model": "claude-sonnet-5-6",
+    "anchor_fingerprint": "89e3c791c22670d04b381a947399c4c96e0828295e14c9905a5f0ab4b0eabfa1",
+    "evidence_sha256": "4c948adf4087f376e133bb32b2f29086b062b68c093b37cdc449ed636a0ba4d3",
+    "updated_at": "2027-01-02T03:38:26Z",
+    "expires_at": "2027-01-09T03:38:26Z",
+    "ratios": {
+      "mimo-v2.6-flash": "0.15x",
+      "gpt-6.2-sol": "0.21x",
+      "doubao-seed-2-1-lite-260915": "0.22x",
+      "gemini-3.8-flash": "0.27x",
+      "coze-2-2-turbo-261215": "1.14x"
+    }
   }
 }
